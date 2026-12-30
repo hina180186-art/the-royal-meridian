@@ -58,18 +58,16 @@ export function MaskedTextReveal({
   delay = 0,
   immediate = false,
 }: MaskedTextRevealProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.05 });
   const Tag = motion[as];
+  const shouldReveal = immediate || isInView;
 
   return (
-    <div className="overflow-hidden">
+    <div ref={containerRef} className="overflow-hidden">
       <Tag
         initial={{ y: "100%", opacity: 0 }}
-        {...(immediate
-          ? { animate: { y: "0%", opacity: 1 } }
-          : {
-              whileInView: { y: "0%", opacity: 1 },
-              viewport: VIEWPORT_ONCE,
-            })}
+        animate={shouldReveal ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
         transition={{
           duration: 0.85,
           delay,

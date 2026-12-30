@@ -26,40 +26,40 @@ export function HeroBanner({
   children,
 }: HeroBannerProps) {
   const { scrollY } = useScroll();
-  const parallaxY = useTransform(scrollY, [0, 500], [0, 90]);
+  const parallaxY = useTransform(scrollY, [0, 500], [0, 80]);
 
   return (
     <section
       className={`relative w-full overflow-hidden bg-[#0C0B0E] flex flex-col justify-end ${
         fullViewport
-          ? "min-h-[100svh] pt-28 pb-10 sm:pb-14 md:pb-16"
-          : "min-h-[58vh] sm:min-h-[64vh] pt-32 pb-14 sm:pb-16"
+          ? "min-h-[100svh] pt-32 pb-10 sm:pb-14 md:pb-16"
+          : "min-h-[60vh] sm:min-h-[66vh] pt-36 sm:pt-40 pb-14 sm:pb-16"
       }`}
     >
-      {/* Ambient Ken Burns + Scroll Parallax Background */}
-      <motion.div
-        style={{ y: parallaxY }}
-        className="absolute inset-0 -top-10 -bottom-24 pointer-events-none select-none"
+      {/* Clipped Ambient Ken Burns + Scroll Parallax Background & Gradient Stack */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 overflow-hidden pointer-events-none select-none"
       >
-        <motion.img
-          src={imageSrc}
-          alt={imageAlt}
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1.0 }}
-          transition={{ duration: 1.8, ease: "easeOut" }}
-          className="h-full w-full object-cover object-center"
-        />
-      </motion.div>
+        <motion.div
+          style={{ y: parallaxY }}
+          className="absolute inset-x-0 -top-24 bottom-0 z-0"
+        >
+          <motion.img
+            src={imageSrc}
+            alt={imageAlt}
+            initial={{ scale: 1.08 }}
+            animate={{ scale: 1.0 }}
+            transition={{ duration: 1.8, ease: "easeOut" }}
+            className="h-full w-full object-cover object-center"
+          />
+        </motion.div>
 
-      {/* Rich Mughal Nocturne Gradient Overlay */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#0C0B0E]/80 via-[#0C0B0E]/55 to-[#0C0B0E] pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.12),transparent_60%)] pointer-events-none"
-      />
+        {/* Rich Mughal Nocturne Gradient Overlay */}
+        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[#0C0B0E]/85 via-[#0C0B0E]/55 to-[#0C0B0E]" />
+        <div className="absolute inset-x-0 bottom-0 z-[2] h-32 bg-gradient-to-t from-[#0C0B0E] via-[#0C0B0E]/85 to-transparent" />
+        <div className="absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.12),transparent_60%)]" />
+      </div>
 
       {/* Content */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
